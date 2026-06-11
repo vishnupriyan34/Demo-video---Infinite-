@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infinite - Demo Video Showcase</title>
+  <meta name="description" content="Experience high-quality interactive video playback with our custom premium video player interface.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Design Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="glass">
+      <div class="logo-section">
+        <i class="fa-solid fa-circle-play"></i>
+        <span class="logo-title gradient-text">INFINITE</span>
+        <span class="logo-badge">Demo</span>
+      </div>
+      <div>
+        <a href="https://github.com/vishnupriyan34/Demo-video---Infinite-" target="_blank" class="control-btn" title="GitHub Repository">
+          <i class="fa-brands fa-github" style="font-size: 1.5rem;"></i>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <main class="main-layout">
+      <!-- Left Column: Video Player and details -->
+      <div class="content-section">
+        <!-- Custom Video Player -->
+        <div class="player-wrapper paused" id="playerWrapper">
+          <video class="video-element" id="mainVideo" preload="metadata">
+            <source src="Demo Video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          
+          <!-- Overlay Play Button -->
+          <div class="player-overlay" id="playerOverlay">
+            <button class="overlay-play-btn" id="overlayPlayBtn" aria-label="Play Video">
+              <i class="fa-solid fa-play"></i>
+            </button>
+          </div>
+
+          <!-- Video Custom Controls -->
+          <div class="player-controls">
+            <!-- Progress Bar -->
+            <div class="progress-area" id="progressArea">
+              <div class="buffer-bar" id="bufferBar"></div>
+              <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <!-- Controls Panel -->
+            <div class="controls-layout">
+              <div class="controls-left">
+                <!-- Play / Pause -->
+                <button class="control-btn" id="playPauseBtn" aria-label="Play">
+                  <i class="fa-solid fa-play"></i>
+                </button>
+                
+                <!-- Seek Backward -->
+                <button class="control-btn" id="backwardBtn" aria-label="Rewind 10 seconds">
+                  <i class="fa-solid fa-backward"></i>
+                </button>
+
+                <!-- Seek Forward -->
+                <button class="control-btn" id="forwardBtn" aria-label="Forward 10 seconds">
+                  <i class="fa-solid fa-forward"></i>
+                </button>
+
+                <!-- Volume Controls -->
+                <div class="volume-container">
+                  <button class="control-btn" id="volumeBtn" aria-label="Mute">
+                    <i class="fa-solid fa-volume-high"></i>
+                  </button>
+                  <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.05" value="1">
+                </div>
+
+                <!-- Time display -->
+                <div class="time-display">
+                  <span id="currentTime">00:00</span> / <span id="duration">00:00</span>
+                </div>
+              </div>
+
+              <div class="controls-right">
+                <!-- Playback Speed -->
+                <div class="speed-dropdown">
+                  <select class="speed-select" id="speedSelect" aria-label="Playback Speed">
+                    <option value="0.5">0.5x</option>
+                    <option value="0.75">0.75x</option>
+                    <option value="1" selected>Normal</option>
+                    <option value="1.25">1.25x</option>
+                    <option value="1.5">1.5x</option>
+                    <option value="2">2x</option>
+                  </select>
+                </div>
+
+                <!-- Picture in Picture -->
+                <button class="control-btn" id="pipBtn" aria-label="Picture in Picture">
+                  <i class="fa-solid fa-square-minus"></i>
+                </button>
+
+                <!-- Fullscreen -->
+                <button class="control-btn" id="fullscreenBtn" aria-label="Fullscreen">
+                  <i class="fa-solid fa-expand"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video description -->
+        <div class="video-info glass">
+          <div class="video-tags">
+            <span class="tag primary">Product Showcase</span>
+            <span class="tag secondary">Demo</span>
+            <span class="tag accent">Interactive</span>
+          </div>
+          <h1 class="video-title">Demo Video - Infinite Project</h1>
+          <div class="video-meta">
+            <span><i class="fa-solid fa-calendar-days"></i> June 2026</span>
+            <span><i class="fa-solid fa-hard-drive"></i> 201 MB</span>
+            <span><i class="fa-solid fa-video"></i> MP4 Format</span>
+          </div>
+          <p class="video-description">
+            Welcome to the official video demonstration for the Infinite project repository. This page features a customized, hardware-accelerated HTML5 player interface optimized for high performance and smooth playback. Use the control panel below the video or default keyboard shortcuts (Space, Arrow keys, M, F) to navigate the media.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Column: Sidebar metadata -->
+      <aside class="sidebar-panel">
+        <div class="sidebar-card glass">
+          <h3 class="card-title">
+            <i class="fa-solid fa-circle-info"></i> Video Specifications
+          </h3>
+          <div class="spec-list">
+            <div class="spec-item">
+              <span class="spec-label">File Name</span>
+              <span class="spec-val">Demo Video.mp4</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">File Size</span>
+              <span class="spec-val">201.06 MB</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Format</span>
+              <span class="spec-val">MPEG-4 (MP4)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Hosting Type</span>
+              <span class="spec-val">Git LFS (GitHub)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-card glass">
+          <h3 class="card-title">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Player Features
+          </h3>
+          <div class="feature-showcase">
+            <div class="feature-item">
+              <div class="feature-icon">
+                <i class="fa-solid fa-keyboard"></i>
+              </div>
+              <div class="feature-text">
+                <h4>Keyboard Shortcuts</h4>
+                <p>Space (Play/Pause), M (Mute), F (Fullscreen), Arrow keys (Seek/Volume)</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <div class="feature-text">
+                <h4>Hardware Accelerated</h4>
+                <p>Silky smooth rendering and fluid state-of-the-art UI controls</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">
+                <i class="fa-solid fa-expand"></i>
+              </div>
+              <div class="feature-text">
+                <h4>Picture in Picture</h4>
+                <p>Multitask easily by docking the video to any corner of your screen</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass">
+      <p>&copy; 2026 Infinite Project. Powered by GitHub Pages & Git LFS.</p>
+      <p>Developed & Deployed to <a href="https://github.com/vishnupriyan34/Demo-video---Infinite-" target="_blank">vishnupriyan34/Demo-video---Infinite-</a></p>
+    </footer>
+  </div>
+
+  <!-- JavaScript Player Logic -->
+  <script>
+    const playerWrapper = document.getElementById('playerWrapper');
+    const mainVideo = document.getElementById('mainVideo');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const backwardBtn = document.getElementById('backwardBtn');
+    const forwardBtn = document.getElementById('forwardBtn');
+    const volumeBtn = document.getElementById('volumeBtn');
+    const volumeSlider = document.getElementById('volumeSlider');
+    const currentTime = document.getElementById('currentTime');
+    const duration = document.getElementById('duration');
+    const progressArea = document.getElementById('progressArea');
+    const progressBar = document.getElementById('progressBar');
+    const bufferBar = document.getElementById('bufferBar');
+    const speedSelect = document.getElementById('speedSelect');
+    const pipBtn = document.getElementById('pipBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const playerOverlay = document.getElementById('playerOverlay');
+    const overlayPlayBtn = document.getElementById('overlayPlayBtn');
+
+    // Helper functions
+    function formatTime(seconds) {
+      if (isNaN(seconds)) return '00:00';
+      const hours = Math.floor(seconds / 3600);
+      const mins = Math.floor((seconds % 3600) / 60);
+      const secs = Math.floor(seconds % 60);
+
+      const formattedMins = mins < 10 ? '0' + mins : mins;
+      const formattedSecs = secs < 10 ? '0' + secs : secs;
+
+      if (hours > 0) {
+        return `${hours}:${formattedMins}:${formattedSecs}`;
+      }
+      return `${formattedMins}:${formattedSecs}`;
+    }
+
+    // Toggle Play/Pause
+    function togglePlay() {
+      if (mainVideo.paused) {
+        mainVideo.play();
+        playerWrapper.classList.remove('paused');
+        playPauseBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+        playPauseBtn.setAttribute('aria-label', 'Pause');
+      } else {
+        mainVideo.pause();
+        playerWrapper.classList.add('paused');
+        playPauseBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+        playPauseBtn.setAttribute('aria-label', 'Play');
+      }
+    }
+
+    // Update time displays & progress bar
+    mainVideo.addEventListener('timeupdate', () => {
+      currentTime.textContent = formatTime(mainVideo.currentTime);
+      const percent = (mainVideo.currentTime / mainVideo.duration) * 100;
+      progressBar.style.width = `${percent}%`;
+    });
+
+    // Update loaded/buffered bar
+    mainVideo.addEventListener('progress', () => {
+      if (mainVideo.buffered.length > 0 && mainVideo.duration) {
+        const bufferedEnd = mainVideo.buffered.end(mainVideo.buffered.length - 1);
+        const percent = (bufferedEnd / mainVideo.duration) * 100;
+        bufferBar.style.width = `${percent}%`;
+      }
+    });
+
+    // Set duration details when loaded
+    mainVideo.addEventListener('loadedmetadata', () => {
+      duration.textContent = formatTime(mainVideo.duration);
+    });
+
+    // Handle Play / Pause Clicks
+    playPauseBtn.addEventListener('click', togglePlay);
+    overlayPlayBtn.addEventListener('click', togglePlay);
+    mainVideo.addEventListener('click', togglePlay);
+
+    // Fast-Forward & Rewind
+    backwardBtn.addEventListener('click', () => {
+      mainVideo.currentTime = Math.max(0, mainVideo.currentTime - 10);
+    });
+
+    forwardBtn.addEventListener('click', () => {
+      mainVideo.currentTime = Math.min(mainVideo.duration, mainVideo.currentTime + 10);
+    });
+
+    // Volume Control
+    let lastVolume = 1;
+    function updateVolumeIcon(vol) {
+      if (vol === 0) {
+        volumeBtn.innerHTML = '<i class="fa-solid fa-volume-xmark"></i>';
+      } else if (vol < 0.5) {
+        volumeBtn.innerHTML = '<i class="fa-solid fa-volume-low"></i>';
+      } else {
+        volumeBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+      }
+    }
+
+    volumeSlider.addEventListener('input', (e) => {
+      const vol = e.target.value;
+      mainVideo.volume = vol;
+      mainVideo.muted = vol == 0;
+      updateVolumeIcon(mainVideo.muted ? 0 : vol);
+      if (vol > 0) lastVolume = vol;
+    });
+
+    volumeBtn.addEventListener('click', () => {
+      if (mainVideo.muted) {
+        mainVideo.muted = false;
+        mainVideo.volume = lastVolume;
+        volumeSlider.value = lastVolume;
+        updateVolumeIcon(lastVolume);
+      } else {
+        lastVolume = mainVideo.volume;
+        mainVideo.muted = true;
+        mainVideo.volume = 0;
+        volumeSlider.value = 0;
+        updateVolumeIcon(0);
+      }
+    });
+
+    // Progress Bar Interaction (Seek)
+    function scrub(e) {
+      const scrubTime = (e.offsetX / progressArea.offsetWidth) * mainVideo.duration;
+      mainVideo.currentTime = scrubTime;
+    }
+
+    let mousedown = false;
+    progressArea.addEventListener('click', scrub);
+    progressArea.addEventListener('mousemove', (e) => mousedown && scrub(e));
+    progressArea.addEventListener('mousedown', () => mousedown = true);
+    progressArea.addEventListener('mouseup', () => mousedown = false);
+
+    // Playback Speed
+    speedSelect.addEventListener('change', (e) => {
+      mainVideo.playbackRate = parseFloat(e.target.value);
+    });
+
+    // Picture in Picture
+    if (!('pictureInPictureEnabled' in document)) {
+      pipBtn.style.display = 'none';
+    }
+    pipBtn.addEventListener('click', async () => {
+      try {
+        if (mainVideo !== document.pictureInPictureElement) {
+          await mainVideo.requestPictureInPicture();
+        } else {
+          await document.exitPictureInPicture();
+        }
+      } catch (error) {
+        console.error("Failed to enter Picture-in-Picture mode", error);
+      }
+    });
+
+    // Fullscreen Mode
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        playerWrapper.requestFullscreen().catch(err => {
+          console.error(`Error attempting to enable full-screen mode: ${err.message}`);
+        });
+        fullscreenBtn.innerHTML = '<i class="fa-solid fa-minimize"></i>';
+      } else {
+        document.exitFullscreen();
+        fullscreenBtn.innerHTML = '<i class="fa-solid fa-expand"></i>';
+      }
+    }
+
+    fullscreenBtn.addEventListener('click', toggleFullscreen);
+    playerWrapper.addEventListener('dblclick', toggleFullscreen);
+
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) {
+        fullscreenBtn.innerHTML = '<i class="fa-solid fa-expand"></i>';
+      }
+    });
+
+    // Keyboard controls
+    window.addEventListener('keydown', (e) => {
+      // Check if target is speed selector
+      if (document.activeElement === speedSelect) return;
+      
+      const key = e.key.toLowerCase();
+      if (key === ' ' || key === 'k') {
+        e.preventDefault();
+        togglePlay();
+      } else if (key === 'm') {
+        e.preventDefault();
+        volumeBtn.click();
+      } else if (key === 'f') {
+        e.preventDefault();
+        toggleFullscreen();
+      } else if (key === 'arrowleft') {
+        e.preventDefault();
+        backwardBtn.click();
+      } else if (key === 'arrowright') {
+        e.preventDefault();
+        forwardBtn.click();
+      } else if (key === 'arrowup') {
+        e.preventDefault();
+        const newVal = Math.min(1, mainVideo.volume + 0.05);
+        mainVideo.volume = newVal;
+        volumeSlider.value = newVal;
+        updateVolumeIcon(newVal);
+        if (newVal > 0) lastVolume = newVal;
+      } else if (key === 'arrowdown') {
+        e.preventDefault();
+        const newVal = Math.max(0, mainVideo.volume - 0.05);
+        mainVideo.volume = newVal;
+        volumeSlider.value = newVal;
+        updateVolumeIcon(newVal);
+      }
+    });
+
+    // Make sure metadata is loaded correctly
+    if (mainVideo.readyState >= 2) {
+      duration.textContent = formatTime(mainVideo.duration);
+    }
+  </script>
+</body>
+</html>
